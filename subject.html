@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subject Registration</title>
+<link rel="stylesheet" href="subject.css">
+
+
+</head>
+
+<body>
+
+<div class="container">
+
+
+<div class="header">
+  <button class="back-btn" onclick="goBack()">← Back</button>
+  <div class="dashboard-header-banner">
+      <img src="upang.png" alt="Logo" class="logo">
+  </div>
+  <h2>Subject Registration</h2>
+</div>
+
+<div class="form-box">
+<form id="subjectForm">
+
+<div class="form-grid">
+
+<div class="form-group">
+<label>Subject Code</label>
+<input type="text" id="subjectCode">
+</div>
+
+<div class="form-group">
+<label>Description</label>
+<input type="text" id="description">
+</div>
+
+<div class="form-group">
+<label>Units</label>
+<input type="number" id="units">
+</div>
+
+</div>
+
+<div class="buttons">
+<button type="submit" class="save">Save Subject</button>
+</div>
+
+</form>
+</div>
+
+
+<div class="table-container">
+<table id="subjectTable">
+<thead>
+<tr>
+<th>Subject Code</th>
+<th>Description</th>
+<th>Units</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+</div>
+
+</div>
+
+<script>
+const form=document.getElementById("subjectForm");
+const table=document.querySelector("#subjectTable tbody");
+
+form.addEventListener("submit",function(e){
+e.preventDefault();
+
+const subjectCode=document.getElementById("subjectCode").value;
+const description=document.getElementById("description").value;
+const units=document.getElementById("units").value;
+
+if(subjectCode===""||description===""||units===""){
+    alert("Please fill all fields");
+    return;
+}
+
+const row=table.insertRow();
+
+row.innerHTML=`
+<td>${subjectCode}</td>
+<td>${description}</td>
+<td>${units}</td>
+<td>
+<button class="action-btn edit-btn">Edit</button>
+<button class="action-btn delete-btn">Delete</button>
+</td>
+`;
+
+form.reset();
+});
+
+
+document.addEventListener("click",function(e){
+if(e.target.classList.contains("delete-btn")){
+e.target.closest("tr").remove();
+}
+if(e.target.classList.contains("edit-btn")){
+const row=e.target.closest("tr");
+document.getElementById("subjectCode").value=row.cells[0].innerText;
+document.getElementById("description").value=row.cells[1].innerText;
+document.getElementById("units").value=row.cells[2].innerText;
+row.remove();
+}
+});
+
+function goBack(){
+window.location.href="dashboard.html";
+}
+</script>
+
+</body>
+</html>

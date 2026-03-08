@@ -1,0 +1,125 @@
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg,#e8f5a2,#b6e388);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 40px 0;
+}
+
+.container {
+    background: white;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    width: 600px;
+    max-width: 90%;
+    margin-bottom: 30px;
+}
+
+h2 {
+    text-align: center;
+    color:#4caf50;
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    color: #556b2f;
+    font-weight: bold;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cddc39;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.button-group {
+    margin-top: 25px;
+    display: flex;
+    justify-content: space-between;
+}
+
+button {
+    flex: 1;
+    padding: 12px 0;
+    margin: 0 5px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.add-btn { background: #9acd32; }
+.add-btn:hover { background: #7cb342; }
+
+.edit-btn { background: #fbc02d; }
+.edit-btn:hover { background: #f9a825; }
+
+.delete-btn { background: #f44336; }
+.delete-btn:hover { background: #d32f2f; }
+
+.table-container {
+    background: white;
+    padding: 20px 30px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    width: 600px;
+    max-width: 90%;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    text-align: left;
+    padding: 10px;
+    border-bottom: 1px solid #cddc39;
+}
+
+th {
+    background-color: #7cb342;
+    color: white;
+}
+
+.action-btn {
+    margin-right: 5px;
+    padding: 5px 10px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    color: white;
+}
+.dashboard-header-banner .logo {
+    width: 300px;
+    height: 100px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+}
+
+.dashboard-header-banner {
+    display: flex;
+    justify-content: center; 
+    align-items: center;     
+    margin-bottom: 20px;     
+}
+
+.edit-row-btn { background-color: #fbc02d; }
+.edit-row-btn:hover { background-color: #f9a825; }
+
+.delete-row-btn { background-color: #f44336; }
+.delete-row-btn:hover { background-color: #d32f2f; }

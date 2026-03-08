@@ -1,0 +1,142 @@
+body{
+    margin:0;
+    padding:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg,#e8f5a2,#b6e388);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    background:white;
+    padding:40px;
+    width:320px;
+    border-radius:12px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.15);
+    text-align:center;
+}
+
+h2{
+    margin-bottom:20px;
+    color:#556b2f;
+}
+
+input{
+    width:85%;
+    padding:12px;
+    margin:10px auto;
+    display:block;
+    border:1px solid #cddc39;
+    border-radius:6px;
+}
+
+button{
+    width:85%;
+    padding:12px;
+    margin-top:10px;
+    background:#9acd32;
+    border:none;
+    color:white;
+    font-size:16px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#7cb342;
+}
+
+.links{
+    margin-top:15px;
+    font-size:14px;
+}
+
+.links a{
+    text-decoration:none;
+    color:#6b8e23;
+}
+
+body{
+    margin:0;
+    padding:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg,#e8f5a2,#b6e388);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    background:white;
+    padding:40px;
+    width:340px;
+    border-radius:12px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.15);
+    text-align:center;
+}
+
+h2{
+    margin-bottom:20px;
+    color:#556b2f;
+}
+
+input{
+    width:85%;
+    padding:12px;
+    margin:10px auto;
+    display:block;
+    border:1px solid #cddc39;
+    border-radius:6px;
+}
+
+button{
+    width:85%;
+    padding:12px;
+    margin-top:10px;
+    background:#9acd32;
+    border:none;
+    color:white;
+    font-size:16px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#7cb342;
+}
+
+.back-btn{
+    background:#6b8e23;
+}
+
+.back-btn:hover{
+    background:#556b2f;
+}
+
+.logo{
+    width: 250px;       
+    height: auto;      
+    display: block;
+    margin: 0 auto 15px auto;  
+    border-radius: 8px;        
+}
+
+.back-btn{
+    width: 85%;
+    padding: 12px;
+    margin-top: 10px;
+    background: #6b8e23;
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.back-btn:hover{
+    background: #556b2f;
+}
+

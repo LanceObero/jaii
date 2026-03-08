@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Registration</title>
+<link rel="stylesheet" href="student.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+<button class="back-btn" onclick="goBack()">← Back</button>
+<div class="dashboard-header-banner">
+    <img src="upang.png" alt="Logo" class="logo">
+</div>
+<h2>Student Registration</h2>
+</div>
+
+<div class="form-box">
+<form id="studentForm">
+
+<div class="form-grid">
+
+<div class="form-group">
+<label>Student ID</label>
+<input type="text" id="studentID">
+</div>
+
+<div class="form-group">
+<label>First Name</label>
+<input type="text" id="firstName">
+</div>
+
+<div class="form-group">
+<label>Middle Name</label>
+<input type="text" id="middleName">
+</div>
+
+<div class="form-group">
+<label>Last Name</label>
+<input type="text" id="lastName">
+</div>
+
+</div>
+
+<div class="buttons">
+<button type="submit" class="save">Save Student</button>
+</div>
+
+</form>
+</div>
+
+<div class="table-container">
+<table id="studentTable">
+<thead>
+<tr>
+<th>Student ID</th>
+<th>First Name</th>
+<th>Middle Name</th>
+<th>Last Name</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+</div>
+
+</div>
+
+<script>
+
+const form=document.getElementById("studentForm");
+const table=document.querySelector("#studentTable tbody");
+
+form.addEventListener("submit",function(e){
+e.preventDefault();
+
+const studentID=document.getElementById("studentID").value;
+const firstName=document.getElementById("firstName").value;
+const middleName=document.getElementById("middleName").value;
+const lastName=document.getElementById("lastName").value;
+
+if(studentID===""||firstName===""||lastName===""){
+alert("Please fill required fields");
+return;
+}
+
+const row=table.insertRow();
+
+row.innerHTML=`
+<td>${studentID}</td>
+<td>${firstName}</td>
+<td>${middleName}</td>
+<td>${lastName}</td>
+<td>
+<button class="action-btn edit-btn">Edit</button>
+<button class="action-btn delete-btn">Delete</button>
+</td>
+`;
+
+form.reset();
+});
+
+document.addEventListener("click",function(e){
+
+if(e.target.classList.contains("delete-btn")){
+e.target.closest("tr").remove();
+}
+
+if(e.target.classList.contains("edit-btn")){
+const row=e.target.closest("tr");
+
+document.getElementById("studentID").value=row.cells[0].innerText;
+document.getElementById("firstName").value=row.cells[1].innerText;
+document.getElementById("middleName").value=row.cells[2].innerText;
+document.getElementById("lastName").value=row.cells[3].innerText;
+
+row.remove();
+}
+
+});
+
+function goBack(){
+window.location.href="dashboard.html";
+}
+
+</script>
+
+</body>
+</html>

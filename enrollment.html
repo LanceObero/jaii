@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Enrollment</title>
+<link rel="stylesheet" href="enrollment.css">
+
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+    <button class="back-btn" onclick="goBack()">← Back</button>
+    <div class="dashboard-header-banner">
+        <img src="upang.png" alt="Logo" class="logo">
+    </div>
+    <h2>Student Enrollment</h2>
+</div>
+
+<form id="enrollForm">
+
+<label>Enrollment ID</label>
+<input type="text" id="enrollID">
+
+<label>Date</label>
+<input type="date" id="date">
+
+<label>Student ID</label>
+<input type="text" id="studentID">
+
+<label>Name</label>
+<input type="text" id="name">
+
+<label>Course Code</label>
+<input type="text" id="courseCode">
+
+<label>Title</label>
+<input type="text" id="title">
+
+<label>Subject Code</label>
+<input type="text" id="subjectCode">
+
+<label>Description</label>
+<input type="text" id="description">
+
+<button type="submit" class="save">Save Enrollment</button>
+
+</form>
+</div>
+
+<div class="table-container">
+<table id="enrollTable">
+<thead>
+<tr>
+<th>Enrollment ID</th>
+<th>Date</th>
+<th>Student ID</th>
+<th>Name</th>
+<th>Course</th>
+<th>Subject</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+
+<script>
+const form=document.getElementById("enrollForm");
+const table=document.querySelector("#enrollTable tbody");
+
+form.addEventListener("submit",function(e){
+    e.preventDefault();
+
+    const enrollID=document.getElementById("enrollID").value;
+    const date=document.getElementById("date").value;
+    const studentID=document.getElementById("studentID").value;
+    const name=document.getElementById("name").value;
+    const courseCode=document.getElementById("courseCode").value;
+    const subjectCode=document.getElementById("subjectCode").value;
+
+    const row=table.insertRow();
+
+    row.innerHTML=`
+    <td>${enrollID}</td>
+    <td>${date}</td>
+    <td>${studentID}</td>
+    <td>${name}</td>
+    <td>${courseCode}</td>
+    <td>${subjectCode}</td>
+    <td>
+        <button class="action-btn edit-btn">Edit</button>
+        <button class="action-btn delete-btn">Delete</button>
+    </td>
+    `;
+
+    form.reset();
+});
+
+document.addEventListener("click",function(e){
+    if(e.target.classList.contains("delete-btn")){
+        e.target.closest("tr").remove();
+    }
+    if(e.target.classList.contains("edit-btn")){
+        const row=e.target.closest("tr");
+        document.getElementById("enrollID").value=row.cells[0].innerText;
+        document.getElementById("date").value=row.cells[1].innerText;
+        document.getElementById("studentID").value=row.cells[2].innerText;
+        document.getElementById("name").value=row.cells[3].innerText;
+        document.getElementById("courseCode").value=row.cells[4].innerText;
+        document.getElementById("subjectCode").value=row.cells[5].innerText;
+        row.remove();
+    }
+});
+
+function goBack(){
+    window.location.href="dashboard.html";
+}
+</script>
+
+</body>
+</html>

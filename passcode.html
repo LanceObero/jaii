@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Password Accounts</title>
+<link rel="stylesheet" href="passcode.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+<button class="back-btn" onclick="goBack()">← Back</button>
+<div class="dashboard-header-banner">
+    <img src="upang.png" alt="Logo" class="logo">
+</div>
+<h2>Password Accounts</h2>
+</div>
+
+<div class="form-box">
+<form id="passcodeForm">
+
+<div class="form-grid">
+
+<div class="form-group">
+<label>User ID</label>
+<input type="text" id="userID">
+</div>
+
+<div class="form-group">
+<label>Name</label>
+<input type="text" id="name">
+</div>
+
+<div class="form-group">
+<label>Username</label>
+<input type="text" id="username">
+</div>
+
+<div class="form-group">
+<label>Password</label>
+<input type="password" id="password">
+</div>
+
+</div>
+
+<div class="buttons">
+<button type="submit" class="save">Save User</button>
+</div>
+
+</form>
+</div>
+
+<div class="table-container">
+<table id="passcodeTable">
+<thead>
+<tr>
+<th>User ID</th>
+<th>Name</th>
+<th>Username</th>
+<th>Password</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+</div>
+
+</div>
+
+<script>
+const form=document.getElementById("passcodeForm");
+const table=document.querySelector("#passcodeTable tbody");
+
+form.addEventListener("submit",function(e){
+e.preventDefault();
+
+const userID=document.getElementById("userID").value;
+const name=document.getElementById("name").value;
+const username=document.getElementById("username").value;
+const password=document.getElementById("password").value;
+
+if(userID===""||name===""||username===""||password===""){
+alert("Please fill all fields");
+return;
+}
+
+const row=table.insertRow();
+
+row.innerHTML=`
+<td>${userID}</td>
+<td>${name}</td>
+<td>${username}</td>
+<td>${password}</td>
+<td>
+<button class="action-btn edit-btn">Edit</button>
+<button class="action-btn delete-btn">Delete</button>
+</td>
+`;
+
+form.reset();
+});
+
+document.addEventListener("click",function(e){
+
+if(e.target.classList.contains("delete-btn")){
+e.target.closest("tr").remove();
+}
+
+if(e.target.classList.contains("edit-btn")){
+const row=e.target.closest("tr");
+
+document.getElementById("userID").value=row.cells[0].innerText;
+document.getElementById("name").value=row.cells[1].innerText;
+document.getElementById("username").value=row.cells[2].innerText;
+document.getElementById("password").value=row.cells[3].innerText;
+
+row.remove();
+}
+
+});
+
+function goBack(){
+window.location.href="dashboard.html";
+}
+</script>
+
+</body>
+</html>
